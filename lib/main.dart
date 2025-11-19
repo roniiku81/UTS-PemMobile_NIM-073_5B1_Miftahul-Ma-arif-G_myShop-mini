@@ -10,18 +10,22 @@ class Category {
 // Model untuk Product
 class Product {
   final String name;
-  final IconData icon;
+  final IconData? icon;     // ubah menjadi nullable
+  final String? imagePath;  // TAMBAHAN
   final String price;
   final String location;
   final double rating;
+
   const Product({
     required this.name,
-    required this.icon,
+    this.icon,
+    this.imagePath,
     required this.price,
     this.location = 'Jakarta',
     this.rating = 4.5,
   });
 }
+
 
 // Widget utama aplikasi
 class MyApp extends StatelessWidget {
@@ -184,11 +188,15 @@ class ProductListScreen extends StatelessWidget {
   List<Product> getProducts() {
     switch (category.name) {
       case 'Makanan':
-        return [
-          const Product(name: 'Nasi Goreng Spesial', icon: Icons.rice_bowl, price: 'Rp 25.000'),
-          const Product(name: 'Ayam Bakar Madu', icon: Icons.restaurant, price: 'Rp 30.000'),
-          const Product(name: 'Sate Ayam', icon: Icons.kebab_dining, price: 'Rp 20.000'),
-        ];
+  return [
+    const Product(
+      name: 'Nasi Goreng Spesial',
+      imagePath: 'assets/images/nasiGoreng.jpg', // PAKAI GAMBAR
+      price: 'Rp 25.000',
+    ),
+    const Product(name: 'Ayam Bakar Madu', icon: Icons.restaurant, price: 'Rp 30.000'),
+    const Product(name: 'Sate Ayam', icon: Icons.kebab_dining, price: 'Rp 20.000'),
+  ];
       case 'Minuman':
         return [
           const Product(name: 'Es Teh Manis', icon: Icons.local_cafe, price: 'Rp 5.000'),
@@ -285,8 +293,18 @@ class ProductListScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Colors.grey[200],
                           ),
-                          child: Icon(product.icon, size: 60, color: Colors.grey[600]),
-                        ),
+                          child: product.imagePath != null
+                          ? Image.asset(
+                              product.imagePath!,
+                              fit: BoxFit.cover,
+                            )
+                          : Icon(
+                              product.icon,
+                              size: 60,
+                              color: Colors.grey[600],
+                            ),
+
+                                              ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -359,7 +377,13 @@ class ProductDetailScreen extends StatelessWidget {
                     height: 300,
                     width: double.infinity,
                     color: Colors.white,
-                    child: Icon(product.icon, size: 150, color: Colors.indigo),
+                    child: product.imagePath != null
+    ? Image.asset(
+        product.imagePath!,
+        fit: BoxFit.contain,
+      )
+    : Icon(product.icon, size: 150, color: Colors.indigo),
+
                   ),
                   Container(
                     color: Colors.white,
